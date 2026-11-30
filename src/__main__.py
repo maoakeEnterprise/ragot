@@ -58,3 +58,10 @@ if __name__ == "__main__":
     except OSError as e:
         print_error("=============OS=ERROR=======================",
                     "SOMETHING GOT WRONG (MODEL DOWNLOAD / FILE)", e)
+    except Exception as e:
+        print_error("=============EXCEPTION=ERROR================",
+                    "SOMETHING GOT WRONG", e)
+
+    except KeyboardInterrupt as e:
+        print_error("=============KEYBOARD=ERROR=================",
+                    "SOMETHING GOT WRONG ", e)
