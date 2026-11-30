@@ -91,7 +91,7 @@ class Rag:
         Raises:
             ValueError: If ``k`` is not an integer or is lower than 1.
         """
-        if not isinstance(k, int) or isinstance(k, bool) or k < 1:
+        if not isinstance(k, int) or isinstance(k, bool) or k < 1 or k > 100:
             raise ValueError("k should be an integer upper to 0")
 
     def search(self, query: str, k: int = 5) -> None:
