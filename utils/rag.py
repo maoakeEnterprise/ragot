@@ -92,7 +92,7 @@ class Rag:
             ValueError: If ``k`` is not an integer or is lower than 1.
         """
         if not isinstance(k, int) or isinstance(k, bool) or k < 1 or k > 100:
-            raise ValueError("k should be an integer upper to 0")
+            raise ValueError("k should be an integer between 1-100")
 
     def search(self, query: str, k: int = 5) -> None:
         """Print the top-k sources for a single query.
@@ -168,7 +168,7 @@ class Rag:
         )
         (save_dir / Path(dataset_path).name).write_text(
             output.model_dump_json(indent=2))
-        print(f"Saved to {dataset_path}")
+        print(f"Saved to {save_dir / Path(dataset_path).name}")
 
     def answer(self, query: str, k: int = 5) -> None:
         """Retrieve the top-k sources and print the generated answer.
@@ -243,7 +243,8 @@ class Rag:
         (save_dir / Path(student_search_results_path).name).write_text(
             output.model_dump_json(indent=2)
         )
-        print(f"Saved to {student_search_results_path}")
+        print(f"Saved to "
+              f"{save_dir / Path(student_search_results_path).name}")
 
     def evaluate(
             self,

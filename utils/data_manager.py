@@ -2,6 +2,7 @@
 from pathlib import Path
 from utils import ChunkIndex, Tokenizer
 import bm25s
+from tqdm import tqdm
 
 
 class DataManager:
@@ -80,7 +81,7 @@ class DataManager:
         """
         self.bm25.index([
             self.tokenizer.tokenize(chunk.content)
-            for chunk in chunk_index.chunks
+            for chunk in tqdm(chunk_index.chunks, desc="Tokenizing")
         ])
         self.bm25.save(str(Path(index_dir, "bm25")))
 

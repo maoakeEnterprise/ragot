@@ -1,7 +1,6 @@
 """Code-aware tokenizer for BM25."""
 from utils.text_utils import STOP_WORDS
 import re
-from tqdm import tqdm
 
 
 class Tokenizer:
@@ -41,7 +40,7 @@ class Tokenizer:
         """
         words = self._extract_words(text)
         res: list[str] = []
-        for word in tqdm(words):
+        for word in words:
             if self._is_kept(word):
                 tmp = self._split_identifier(word)
                 if len(tmp) > 1:
